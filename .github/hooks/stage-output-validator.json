@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "type": "command",
+        "windows": "powershell -NonInteractive -File .github/scripts/Validate-StageOutput.ps1",
+        "timeout": 15
+      }
+    ]
+  }
+}

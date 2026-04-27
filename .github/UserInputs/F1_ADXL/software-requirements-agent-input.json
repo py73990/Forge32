@@ -1,0 +1,30 @@
+﻿{
+    "requirementAction":  "Create New Requirement",
+    "updateContext":  {
+                          "existingDocumentPath":  "(only for Update)",
+                          "requirementIdsToUpdate":  "FR-001, FR-002",
+                          "updateScopeSummary":  ""
+                      },
+    "featureSummary":  {
+                           "featureName":  "Complex device driver for Acceleromter ADXL318",
+                           "details":  "The ADXL318 is a low noise density, low power, 3-axis accelerom-\r\neter with selectable measurement ranges. The ADXL318 supports \r\nthe ±4 g, ±8 g, and ±16 g ranges.\r\nThe ADXL318 offers industry leading noise, enabling precision \r\napplications with minimal calibration. The low noise and low power \r\nADXL318 enables accurate measurements of audio signals or heart \r\nsounds even in high vibration environments.\r\n\r\nThe microcontroller AURIX TC3xx SPI interface shall be used to communicate with ADXL318 chip.",
+                           "productProgram":  "C3-500A/B",
+                           "systemModule":  "",
+                           "objective":  "The ADXL318 is used to detect teh position of controller with respect to X,Y and Z position with respect to ground",
+                           "inScope":  "The Complex device driver shall work on real and WIN32 target on AURIX Tc3xx based devices",
+                           "outOfScope":  "The complex device driver shall not support for Eiger and AURIX TC2xx"
+                       },
+    "useCases":  [
+
+                 ],
+    "constraints":  {
+                        "physicalConstraints":  "",
+                        "timingConstraints":  ""
+                    },
+    "powerManagement":  "",
+    "diagnostics":  "",
+    "reprogramming":  {
+                          "required":  false,
+                          "methodProtocol":  ""
+                      }
+}

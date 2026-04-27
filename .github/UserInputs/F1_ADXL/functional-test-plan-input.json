@@ -1,0 +1,39 @@
+﻿{
+    "featureUnderTest":  {
+                             "featureName":  "ADXL",
+                             "featureIdJiraAdo":  "",
+                             "productProgram":  "",
+                             "ecuVariant":  "",
+                             "targetSoftwareModules":  ""
+                         },
+    "requirementsReference":  {
+                                  "softwareRequirementDocument":  "",
+                                  "systemRequirementDocument":  "",
+                                  "keyRequirementIdsToCover":  ""
+                              },
+    "testScope":  {
+                      "inScope":  "",
+                      "outOfScope":  "",
+                      "testEnvironment":  "HIL",
+                      "targetHilConfigFolder":  ""
+                  },
+    "signalsAndInterfaces":  {
+                                 "inputSignals":  "",
+                                 "outputSignals":  "",
+                                 "communicationInterfaces":  ""
+                             },
+    "testSuiteClassification":  {
+                                    "selectedSuites":  [
+                                                           "Complete_Test"
+                                                       ]
+                                },
+    "constraints":  {
+                        "knownSignalsOrDidsToExclude":  "",
+                        "testCasesToSkip":  "",
+                        "hardwareDependenciesOrPreconditions":  ""
+                    },
+    "references":  {
+                       "relatedTestConfigs":  "",
+                       "openRisksOrAssumptions":  ""
+                   }
+}

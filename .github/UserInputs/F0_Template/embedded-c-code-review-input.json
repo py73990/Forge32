@@ -1,0 +1,35 @@
+﻿{
+    "featureIdentification":  {
+                                  "featureIdToken":  "",
+                                  "featureFolder":  "F0_Template"
+                              },
+    "filesToReview":  [
+
+                      ],
+    "reviewScope":  {
+                        "reviewMode":  "Full",
+                        "focusedSections":  [
+                                                "1. File and Module Structure",
+                                                "2. Naming and Types",
+                                                "3. Pointer and Memory Safety",
+                                                "4. Control Flow",
+                                                "5. Type Safety and Arithmetic",
+                                                "6. Function Quality",
+                                                "7. MISRA C Compliance",
+                                                "8. Coding Style",
+                                                "9. Functional Safety",
+                                                "10. Integration Stability"
+                                            ]
+                    },
+    "contextAndBackground":  {
+                                 "featureSummary":  "",
+                                 "relatedSystemRequirementDocument":  "",
+                                 "relatedSoftwareRequirementDocument":  "",
+                                 "knownDeviationsOrWaivers":  "",
+                                 "safetyClassification":  "QM"
+                             },
+    "outputPreferences":  {
+                              "outputFileNameOverride":  "",
+                              "additionalNotes":  ""
+                          }
+}

@@ -1,0 +1,21 @@
+﻿{
+    "featureFolder":  "F0_Template",
+    "featureName":  "",
+    "featureSummary":  "",
+    "references":  [
+
+                   ],
+    "desiredOutputType":  {
+                              "stage1_systemRequirement":  false,
+                              "stage2_systemRequirementInWord":  false,
+                              "stage3_softwareRequirement":  false,
+                              "stage4_softwareRequirementInWord":  false,
+                              "stage5_embeddedCCode":  false,
+                              "stage5_1_codeReview":  false,
+                              "stage5_2_pcLint":  false,
+                              "stage5_3_cmakeBuild":  false,
+                              "stage5_4_unitTesting":  false,
+                              "stage6_functionalTestPlan":  false,
+                              "stage7_documentation":  false
+                          }
+}

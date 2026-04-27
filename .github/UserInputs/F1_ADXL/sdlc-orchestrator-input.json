@@ -1,0 +1,25 @@
+﻿{
+    "featureFolder":  "F1_ADXL",
+    "featureName":  "Develop ADXL Driver",
+    "featureSummary":  "Complex device driver for the ADXL318",
+    "references":  [
+                       {
+                           "title":  "ADXL318 data sheet",
+                           "path":  "C:\\GITHUB\\Template\\SDLC\\Demo\\26April_2\\emb32-ecu-template\\.github\\UserInputs\\F1_ADXL\\ADXL318.pdf",
+                           "notes":  "use the reference to derive all requirements and coding"
+                       }
+                   ],
+    "desiredOutputType":  {
+                              "stage1_systemRequirement":  true,
+                              "stage2_systemRequirementInWord":  false,
+                              "stage3_softwareRequirement":  true,
+                              "stage4_softwareRequirementInWord":  false,
+                              "stage5_embeddedCCode":  true,
+                              "stage5_1_codeReview":  true,
+                              "stage5_2_pcLint":  true,
+                              "stage5_3_cmakeBuild":  true,
+                              "stage5_4_unitTesting":  true,
+                              "stage6_functionalTestPlan":  true,
+                              "stage7_documentation":  true
+                          }
+}

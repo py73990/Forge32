@@ -1,0 +1,42 @@
+﻿{
+    "featureSummary":  {
+                           "featureName":  "",
+                           "featureIdJiraAdo":  "",
+                           "productProgram":  "",
+                           "ecuVariant":  "",
+                           "targetModules":  "tst",
+                           "objective":  "",
+                           "inScope":  "",
+                           "outOfScope":  "",
+                           "priority":  "High"
+                       },
+    "functionalBehavior":  {
+                               "triggerConditions":  "",
+                               "preconditions":  "",
+                               "mainBehavior":  "",
+                               "alternateErrorBehavior":  ""
+                           },
+    "interfacesAndData":  {
+                              "apis":  {
+                                           "existingApisUsed":  "",
+                                           "newApisRequired":  ""
+                                       },
+                              "signalsAndData":  {
+                                                     "inputs":  "",
+                                                     "outputs":  ""
+                                                 }
+                          },
+    "constraints":  {
+                        "timing":  {
+                                       "taskCallPeriodicity":  "",
+                                       "worstCaseResponseTime":  ""
+                                   },
+                        "resourceAndPlatform":  {
+                                                    "memoryBudget":  ""
+                                                },
+                        "safetyAndSecurity":  ""
+                    },
+    "diagnosticsAndFaultHandling":  {
+                                        "diagnosticRequirementSummary":  ""
+                                    }
+}

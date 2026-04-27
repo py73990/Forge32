@@ -1,0 +1,30 @@
+﻿{
+    "requirementAction":  "Update Existing Requirement",
+    "updateContext":  {
+                          "existingDocumentPath":  "",
+                          "requirementIdsToUpdate":  "",
+                          "updateScopeSummary":  ""
+                      },
+    "featureSummary":  {
+                           "featureName":  "",
+                           "details":  "",
+                           "productProgram":  "",
+                           "systemName":  "",
+                           "objective":  "",
+                           "inScope":  "",
+                           "outOfScope":  ""
+                       },
+    "useCases":  [
+
+                 ],
+    "constraints":  {
+                        "physicalConstraints":  "",
+                        "timingConstraints":  ""
+                    },
+    "powerManagement":  "",
+    "diagnostics":  "",
+    "reprogramming":  {
+                          "required":  true,
+                          "methodProtocol":  ""
+                      }
+}

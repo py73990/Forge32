@@ -1,0 +1,224 @@
+{
+  "mcpVersion": "1.0",
+  
+  "servers": {
+    "emb32os-local": {
+      "type": "local",
+      "url": "http://localhost:8787/mcp",
+      "description": "Local MCP server for Emb32 OS development. Enforces analysisContract and structured issue identification.",
+      "trustLevel": "developer-controlled",
+      "intendedUse": [
+        "Software development",
+        "Code review",
+        "Diagnostics review",
+        "Safety-focused analysis"
+      ]
+    }
+  },
+
+  "server": {
+    "name": "emb32-os-dev",
+    "description": "Shared Developer Experience context for Emb32 OS development and testing",
+    "owner": "Emb32 OS Team",
+    "visibility": "internal",
+    "intent": "Provide consistent AI behavior across development, diagnostics, testing, and reviews using a local MCP server"
+  },
+
+  "context": {
+    "product": "Emb32 OS",
+    "domain": "Safety-Critical Embedded Software",
+    "controllers": [
+      "C3-030A",
+      "C3-050",
+      "C3-100A",
+      "C3-200A/B",
+      "C3-500A/B",
+      "C3-520",
+      "C3-700D",
+      "M2-411",
+      "Carver (CIDI)"
+    ],
+    "hardware": {
+      "mcus": ["AURIX TC3xx"],
+      "executionModel": [
+        "Lockstep cores",
+        "Interrupt-driven",
+        "Deterministic scheduling"
+      ]
+    },
+    "standards": [
+      "ISO 26262",
+      "ISO 25119",
+      "MISRA-C",
+      "MISRA-C++"
+    ],
+    "principles": [
+      "Safety-first engineering (fail-safe over performance)",
+      "Determinism is required in safety-relevant paths",
+      "Follow documented coding standards and deviations",
+      "Issue identification must follow analysisContract"
+    ]
+  },
+  "developerGuidelines": {
+    "coding": {
+      "languages": ["C", "C++"],
+      "constraints": {
+        "noDynamicAllocation": true,
+        "noExceptions": true,
+        "noRTTI": true
+      },
+      "expectations": [
+        "Prefer fixed-width types",
+        "Prefer bounded loops in safety-relevant paths",
+        "Use explicit error handling",
+        "Use static analysis outputs as primary evidence"
+      ],
+      "reference": "analysisContract"
+    },
+    "build": {
+      "system": "CMake",
+      "toolchains": [
+        "HighTec",
+        "Tasking"
+      ],
+      "buildTypes": [
+        "WIN32",
+        "TARGET"
+      ],
+      "assumptions": [
+        "WIN32 builds may suppress hardware-specific code",
+        "TARGET builds must reflect production behavior"
+      ]
+    },
+    "diagnostics": {
+      "intent": "Diagnostics behavior must be safe, bounded, and deterministic",
+      "reference": "analysisContract.requiredChecks.diagnostics"
+    },
+    "testing": {
+      "unitTestFramework": "CppUTest",
+      "coverageExpectation": "Statement + Branch",
+      "hilRequiredFor": [
+        "Timing validation",
+        "Interrupt behavior",
+        "Watchdog interaction"
+      ]
+    },
+    "reviews": {
+      "mandatory": true,
+      "reference": "analysisContract.issueCategories"
+    }
+  },
+  "tools": [
+    {
+      "name": "repo_context",
+      "type": "resource",
+      "description": "Read-only access to repository structure and documentation",
+      "scope": [
+        "README.md",
+        "docs/",
+        "cmake/",
+        "src/",
+        "tests/"
+      ]
+    },
+    {
+      "name": "build_explainer",
+      "type": "tool",
+      "description": "Explains Emb32 CMake configuration, build flags, and variants",
+      "readOnly": true
+    },
+    {
+      "name": "diagnostics_assistant",
+      "type": "tool",
+      "description": "Explains DTC logic, suppression rules, and runtime behavior",
+      "readOnly": true
+    },
+    {
+      "name": "safety_review_helper",
+      "type": "tool",
+      "description": "Evaluates code changes from a functional safety perspective",
+      "readOnly": true
+    }
+  ],
+  "policies": {
+    "codingGuidelines": [
+      {
+        "id": "emb32os-coding-standards",
+        "name": "emb32os Coding Standards",
+        "url": "https://github.deere.com/pages/EMB32-BSP/emb32os/coding_standards.html",
+        "appliesTo": [
+          "**/*.c",
+          "**/*.h"
+        ],
+        "enforcement": "required",
+        "notes": [
+          "Follow MISRA-relevant rules and documented deviations.",
+          "Preserve deterministic behavior and explicit error handling.",
+          "Prefer fixed-width types and bounded loops for safety-critical paths."
+        ]
+      }
+    ]
+  },
+  "guardrails": {
+    "security": {
+      "noSecrets": true,
+      "noCredentialInference": true,
+      "noExportOfProprietaryCode": true
+    },
+    "aiBehavior": {
+      "doNotInventRequirements": true,
+      "doNotAssumeHardwareBehavior": true,
+      "askWhenSafetyImpactIsUnclear": true,
+      "preferExistingPatterns": true
+    }
+  },
+  "analysisContract": {
+    "mandatory": true,
+    "issueCategories": [
+      "MISRA violation",
+      "Uninitialized or partially initialized data",
+      "Non-deterministic execution",
+      "Unsafe diagnostic behavior",
+      "Incorrect DTC suppression",
+      "Improper error handling",
+      "Hardware-dependent assumption",
+      "Timing or interrupt safety risk"
+    ],
+    "requiredChecks": {
+      "staticAnalysis": [
+        "Control flow consistency",
+        "Data flow and variable lifetime",
+        "Explicit initialization",
+        "Boundary and range checks"
+      ],
+      "safety": [
+        "Impact on safety mechanisms",
+        "Failure mode and fallback behavior",
+        "Effect on safety state machine"
+      ],
+      "determinism": [
+        "Interrupt interaction",
+        "Timing variability",
+        "Shared resource access"
+      ],
+      "diagnostics": [
+        "DTC trigger conditions",
+        "Suppression scope and duration",
+        "Post-suppression recovery"
+      ]
+    },
+    "outputRequirements": {
+      "format": "structured",
+      "mustInclude": [
+        "Issue category",
+        "Location (file/function/line if available)",
+        "Why it is a problem",
+        "Safety impact (Yes/No/Unclear)",
+        "Recommended mitigation"
+      ],
+      "noIssueAllowedOnlyIf": [
+        "All requiredChecks explicitly evaluated"
+      ]
+    }
+  }
+}

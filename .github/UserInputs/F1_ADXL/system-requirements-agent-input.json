@@ -1,0 +1,53 @@
+﻿{
+    "requirementAction":  "Create New Requirement",
+    "updateContext":  {
+                          "existingDocumentPath":  "",
+                          "requirementIdsToUpdate":  "",
+                          "updateScopeSummary":  ""
+                      },
+    "featureSummary":  {
+                           "featureName":  "Complex device driver for Acceleromter ADXL318",
+                           "details":  "The ADXL318 is a low noise density, low power, 3-axis accelerometer with selectable measurement ranges. The ADXL318 supports the ±4 g, ±8 g, and ±16 g ranges. The ADXL318 offers industry leading noise, enabling precision applications with minimal calibration. The low noise and low power ADXL318 enables accurate measurements of audio signals or heart sounds even in high vibration environments. The microcontroller AURIX TC3xx SPI interface shall be used to communicate with ADXL318 chip.",
+                           "productProgram":  "C3-500A/B",
+                           "systemName":  "ADXL318 Accelerometer Complex Device Driver",
+                           "objective":  "The ADXL318 is used to detect the position of the controller with respect to X, Y and Z axes relative to ground",
+                           "inScope":  "The Complex device driver shall work on real and WIN32 target",
+                           "outOfScope":  "The complex device driver shall not support Eiger and AURIX TC2xx"
+                       },
+    "useCases":  [
+                     {
+                         "id":  "UC-001",
+                         "name":  "Initialize Accelerometer",
+                         "actor":  "ECU Software",
+                         "description":  "ECU software initializes the ADXL318 driver over SPI, configures measurement range (±4g / ±8g / ±16g) and enters active measurement mode."
+                     },
+                     {
+                         "id":  "UC-002",
+                         "name":  "Read Acceleration Data",
+                         "actor":  "ECU Software",
+                         "description":  "ECU software reads 3-axis (X, Y, Z) acceleration data from ADXL318 via SPI interface and provides calibrated output in engineering units."
+                     },
+                     {
+                         "id":  "UC-003",
+                         "name":  "Configure Measurement Range",
+                         "actor":  "ECU Software",
+                         "description":  "ECU software configures the ADXL318 measurement range at runtime by writing to the range selection register over SPI."
+                     },
+                     {
+                         "id":  "UC-004",
+                         "name":  "Detect Communication Fault",
+                         "actor":  "ECU Software",
+                         "description":  "ECU software detects SPI communication failure to ADXL318 and reports a diagnostic fault."
+                     }
+                 ],
+    "constraints":  {
+                        "physicalConstraints":  "Communication with ADXL318 shall use the AURIX TC3xx SPI interface. Driver shall be portable and run on both real hardware and WIN32 simulation target. Driver shall not support Eiger or AURIX TC2xx platforms.",
+                        "timingConstraints":  "The driver shall remain operational while the ECU controller is in the active (awake) power state. SPI read cycle shall complete within the sampling period required by the application."
+                    },
+    "powerManagement":  "The complex device driver shall be working till controller is awake",
+    "diagnostics":  "The driver shall detect and report SPI communication failure with ADXL318. The driver shall detect out-of-range acceleration readings exceeding the configured measurement range. Diagnostic faults shall be reported via the platform diagnostic interface.",
+    "reprogramming":  {
+                          "required":  false,
+                          "methodProtocol":  ""
+                      }
+}

@@ -1,0 +1,20 @@
+﻿{
+    "workMode":  "Develop From Scratch",
+    "editExistingTests":  {
+                              "existingUtFiles":  "",
+                              "existingFixtureTestSuiteNames":  "",
+                              "gapsToFill":  ""
+                          },
+    "developFromScratch":  {
+                               "preferredNewUtFilePath":  "",
+                               "preferredFixtureTestSuiteName":  "",
+                               "needWrapperHelperFunctions":  false,
+                               "wrapperHelperDetails":  ""
+                           },
+    "verificationPlan":  {
+                             "buildCommandOrScript":  "",
+                             "runCommandOrRunner":  "",
+                             "passCriteria":  "",
+                             "openRisksAssumptions":  ""
+                         }
+}
