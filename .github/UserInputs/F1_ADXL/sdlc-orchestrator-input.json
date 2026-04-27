@@ -12,14 +12,14 @@
     "desiredOutputType":  {
                               "stage1_systemRequirement":  true,
                               "stage2_systemRequirementInWord":  false,
-                              "stage3_softwareRequirement":  true,
+                              "stage3_softwareRequirement":  false,
                               "stage4_softwareRequirementInWord":  false,
-                              "stage5_embeddedCCode":  true,
-                              "stage5_1_codeReview":  true,
-                              "stage5_2_pcLint":  true,
-                              "stage5_3_cmakeBuild":  true,
-                              "stage5_4_unitTesting":  true,
-                              "stage6_functionalTestPlan":  true,
-                              "stage7_documentation":  true
+                              "stage5_embeddedCCode":  false,
+                              "stage5_1_codeReview":  false,
+                              "stage5_2_pcLint":  false,
+                              "stage5_3_cmakeBuild":  false,
+                              "stage5_4_unitTesting":  false,
+                              "stage6_functionalTestPlan":  false,
+                              "stage7_documentation":  false
                           }
 }
